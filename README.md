@@ -10,7 +10,7 @@ A web-based paperless machine monitoring system for SKF factory operations. Work
 
 | Access URL | Purpose |
 |---|---|
-| `http://192.168.29.153:5173` | Open the app from **any device on the factory network** (tablets, office PCs, phones) |
+| `http://your-ip:5173` | Open the app from **any device on the factory network** (tablets, office PCs, phones) |
 | `http://localhost:5173` | Open the app **on the control room PC itself** |
 
 > ⚠️ **If the IP changes** (e.g. after a network restart), see the [IP Address Changed](#-ip-address-changed) section below.
@@ -106,7 +106,7 @@ DB_NAME=paperless_skf
 JWT_SECRET=your_jwt_secret_key
 
 # Set this to the Control Room PC's IP address on the factory network
-VITE_API_URL=http://192.168.29.153:5000/api
+VITE_API_URL=http://your-ip:5000/api
 ```
 
 ### 3. Initialize the Database
@@ -216,4 +216,3 @@ DELETE FROM users WHERE token_no = 'TOKEN_HERE';
 **`machine_status_logs`** — All submitted machine status records (one row per channel/shift/date, with 16 status + 16 remark columns)
 
 Full schema: [`server/schema.sql`](./server/schema.sql)
-http://172.26.75.98:5173
